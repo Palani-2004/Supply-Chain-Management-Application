@@ -1,0 +1,2169 @@
+/*
+ * Author       : palanivajravel1594
+ * Generated on : 27-Nov-2026 15:37:39
+ * Version      : 1.0
+ */
+ application "Order Management"
+ {
+ 	date format = "dd-MMM-yyyy"
+ 	time zone = "Asia/Kolkata"
+ 	time format = "24-hr"
+
+ 	forms
+	{
+		form Employee_Master
+		{
+			displayname = "Employee Master"
+			success message = "Employee Master Added Successfully"
+			Section
+			(
+				type = section
+				visibility = true
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Employee_Name
+			(
+    			type = name
+				displayname = "Employee Name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Employee_Code
+			(
+    			type = text
+				displayname = "Employee  Code"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Department
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Purchase","Finance","Warehouse","Sales","Operations","IT","HR","Administration"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Designation
+			(
+    			type = text
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Contact_Information
+			(
+				type = section
+				displayname = "Contact Information"
+				visibility = true
+	 			row = 2
+	 			column = 0   
+				width = medium
+			)
+			must have Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 2
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 2
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Employee_Status
+			(
+				type = section
+				displayname = "Employee Status"
+				visibility = true
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			Employee_Status1
+			(
+				type = picklist
+				displayname = "Employee Status"
+				maxchar = 100
+				values = {"Active","Inactive"}
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+					reset
+					(
+   						type = reset
+   						displayname = "Reset"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Product_Category_Master
+		{
+			displayname = "Product Category Master"
+			success message = "Product Category Master Added Successfully"
+			Section
+			(
+				type = section
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have unique Category_Code
+			(
+    			type = text
+				displayname = "Category Code"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have unique Category_Name
+			(
+    			type = text
+				displayname = "Category Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Description
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Category_Status
+			(
+				type = picklist
+				displayname = "Category Status"
+				maxchar = 100
+				values = {"Active","Inactive"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Product_Master
+		{
+			displayname = "Product Master"
+			success message = "Product Master Added Successfully"
+			Product_Information
+			(
+				type = section
+				displayname = "Product Information"
+				visibility = true
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have unique Product_Code
+			(
+    			type = text
+				displayname = "Product Code"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Product_Name
+			(
+    			type = text
+				displayname = "Product Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Category_Name
+			(
+				type = picklist	
+				displayname = "Category Name"
+				values  = Product_Category_Master.ID
+    			displayformat = [Category_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Unit
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Piece","Box","Pack","Kg","Gram","Liter","Meter","Set"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Unit_Price
+			(
+				displayname = "Unit Price"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Tax
+			(
+				type = picklist	
+				values  = Tax_Master.ID
+    			displayformat = [Tax_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Product_Status
+			(
+				type = section
+				displayname = "Product Status"
+				visibility = true
+	 			row = 2
+	 			column = 0   
+				width = medium
+			)
+			must have Product_Status1
+			(
+				type = picklist
+				displayname = "Product Status"
+				maxchar = 100
+				values = {"Active","Inactive"}
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Section
+			(
+				type = section
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Purchase_Form
+		{
+			displayname = "Purchase Form"
+			success message = "Purchase Added Successfully"
+			Section
+			(
+				type = section
+				visibility = true
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have unique Purchase_Number
+			(
+    			type = text
+				displayname = "Purchase Number"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Purchase_Date1
+			(
+    			type = date
+				displayname = "Purchase Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Supplier
+			(
+				type = picklist	
+				values  = Supplier_Master.ID
+    			displayformat = [" " + Supplier_Name.prefix + " " + Supplier_Name.first_name + " " + Supplier_Name.last_name + " " + Supplier_Name.suffix]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Requested_By
+			(
+				type = picklist	
+				displayname = "Requested By"
+				values  = Employee_Master.ID
+    			displayformat = [" " + Employee_Name.prefix + " " + Employee_Name.first_name + " " + Employee_Name.last_name + " " + Employee_Name.suffix]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Department
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Purchase","Finance","Warehouse","Sales","Operations","IT","HR","Administration"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Expected_Delivery_Date
+			(
+    			type = date
+				displayname = "Expected Delivery Date"
+				alloweddays = 0,1,2,3,4,5,6
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Remarks
+			(
+    			type = textarea
+				height = 100px
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Purchase_Items
+			(
+				type = grid
+				displayname = "Purchase Items"
+				values  = Purchase_Items.ID
+	 			row = 2
+	 			column = 1   
+				width = medium
+			)
+			Purchase_Summary
+			(
+				type = section
+				displayname = "Purchase Summary"
+				visibility = true
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			Total_Quantity
+			(
+				type = number
+				displayname = "Total Quantity"
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Total_Base_Amount
+			(
+				displayname = "Total Base Amount"
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Total_Tax_Amount
+			(
+				displayname = "Total Tax Amount"
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Grand_Total
+			(
+				displayname = "Grand Total"
+				type = INR
+				format = commadotindian
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Purchase_Items
+		{
+			displayname = "Purchase Items"
+			success message = "Purchase Item Added Successfully"
+			Section
+			(
+				type = section
+				visibility = true
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			Item_No
+			(
+    			type = autonumber
+				displayname = "Item No"
+				start index = 1
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Product
+			(
+				type = picklist	
+				values  = Product_Master.ID
+    			displayformat = [Product_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Category
+			(
+				type = picklist	
+				values  = Product_Category_Master.ID
+    			displayformat = [Category_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Quantity
+			(
+				type = number
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Unit
+			(
+				type = picklist
+				maxchar = 100
+				values = {"Piece","Box","Pack","Kg","Gram","Liter","Meter","Set"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Unit_Price
+			(
+				displayname = "Unit Price"
+				type = INR
+				format = commadotindian
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Tax
+			(
+				type = picklist	
+				values  = Tax_Master.ID
+    			displayformat = [Tax_Name]
+				sortorder = ascending
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Tax_Rate
+			(
+				type = decimal
+				displayname = "Tax Rate"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			Base_Amount
+			(
+				type = decimal
+				displayname = "Base Amount"
+	 			row = 1
+	 			column = 1   
+				width = medium
+    			Formula_Properties
+    			(
+    			value =  input.Quantity * input.Unit_Price
+    						visibility = true
+    			)
+			)
+			Tax_Amount
+			(
+				type = decimal
+				displayname = "Tax Amount"
+	 			row = 1
+	 			column = 1   
+				width = medium
+    			Formula_Properties
+    			(
+    			value =  input.Quantity * input.Unit_Price * input.Tax_Rate / 100
+    						visibility = true
+    			)
+			)
+			Total_Amount
+			(
+				type = decimal
+				displayname = "Total Amount"
+	 			row = 1
+	 			column = 1   
+				width = medium
+    			Formula_Properties
+    			(
+    			value =  input.Quantity * input.Unit_Price + (input.Quantity * input.Unit_Price * input.Tax_Rate) / 100
+    						visibility = true
+    			)
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Supplier_Master
+		{
+			displayname = "Supplier Master"
+			success message = "Supplier Master Added Successfully"
+			Supplier_Identification
+			(
+				type = section
+				displayname = "Supplier Identification"
+				visibility = true
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have unique Supplier_Code1
+			(
+    			type = text
+				displayname = "Supplier Code"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Supplier_Name
+			(
+    			type = name
+				displayname = "Supplier Name"
+     			prefix
+     			(
+	     			 type = prefix
+	     			 displayname ="Prefix"
+	     			 visibility = false
+	     			 value = {"Mr.","Mrs.","Ms."}
+     			) 
+     			first_name
+     			(
+	     			 type = first_name
+	     			 displayname ="First Name"
+     			) 
+     			last_name
+     			(
+	     			 type = last_name
+	     			 displayname ="Last Name"
+     			) 
+     			suffix
+     			(
+	     			 type = suffix
+	     			 displayname ="Suffix"
+	     			 visibility = false
+     			) 
+	 			row = 1
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Contact_Information
+			(
+				type = section
+				displayname = "Contact Information"
+				visibility = true
+	 			row = 2
+	 			column = 0   
+				width = medium
+			)
+			must have Contact_Person
+			(
+    			type = text
+				displayname = "Contact Person"
+	 			row = 2
+	 			column = 1   
+				width = medium
+				personal data = true
+				isencrypted = true
+			)
+			must have Email
+			(
+    			type = email
+				maxchar = 80
+	 			row = 2
+	 			column = 1   
+				width = medium
+				personal data = true
+				isencrypted = true
+			)
+			must have Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Phone"
+	 			row = 2
+	 			column = 1   
+				width = medium
+				personal data = true
+				isencrypted = true
+			)
+			Alernate_Phone_Number
+			(
+    			type = phonenumber
+				displayname = "Alernate Phone"
+	 			row = 2
+	 			column = 1   
+				width = medium
+				personal data = true
+				isencrypted = true
+			)
+			must have Address
+			(
+    			type = address
+     			capture_coordinates = true
+     			adjust_using_map = false
+     			address_line_1
+     			(
+	     			  type = address_line_1
+	     			  displayname = "Address Line 1"
+     			) 
+     			address_line_2
+     			(
+	     			  type = address_line_2
+	     			  displayname = "Address Line 2"
+     			) 
+     			district_city
+     			(
+	     			  type = district_city
+	     			  displayname = "City / District"
+     			) 
+     			state_province
+     			(
+	     			  type = state_province
+	     			  displayname = "State / Province"
+     			) 
+     			postal_Code
+     			(
+	     			  type = postal_Code
+	     			  displayname = "Postal Code"
+     			) 
+     			country
+     			(
+	     			  type = country
+	     			  displayname = "Country"
+     			) 
+     			latitude
+     			(
+	     			  type = latitude
+	     			  displayname = "latitude"
+	     			 visibility = false
+     			) 
+     			longitude
+     			(
+	     			  type = longitude
+	     			  displayname = "longitude"
+	     			 visibility = false
+     			) 
+	 			row = 2
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			Tax_Commercial_Information
+			(
+				type = section
+				displayname = "Tax & Commercial Information"
+				visibility = true
+	 			row = 3
+	 			column = 0   
+				width = medium
+			)
+			unique GSTIN
+			(
+    			type = text
+    			description
+    			[
+    				type = help_text
+    			 	message = "GST identification number of the supplier"
+    			]
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			unique PAN
+			(
+    			type = text
+	 			row = 3
+	 			column = 1   
+				width = medium
+				personal data = true
+			)
+			must have Payment_Terms
+			(
+				type = picklist
+				displayname = "Payment Terms"
+				maxchar = 100
+				values = {"Advance Payment","Due on Receipt","15 Days","30 Days","45 Days","60 Days","90 Days"}
+	 			row = 3
+	 			column = 1   
+				width = medium
+			)
+			Status
+			(
+				type = section
+				visibility = true
+	 			row = 4
+	 			column = 0   
+				width = medium
+			)
+			must have Supplier_Status
+			(
+				type = picklist
+				displayname = "Supplier Status"
+				maxchar = 100
+				values = {"Active","Inactive"}
+	 			row = 4
+	 			column = 1   
+				width = medium
+			)
+			Section
+			(
+				type = section
+	 			row = 5
+	 			column = 0   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+		form Tax_Master
+		{
+			displayname = "Tax Master"
+			success message = "Tax Master Added Successfully"
+			Tax_Information
+			(
+				type = section
+				displayname = "Tax Information"
+				visibility = true
+	 			row = 1
+	 			column = 0   
+				width = medium
+			)
+			must have unique Tax_Code
+			(
+    			type = text
+				displayname = "Tax Code"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have unique Tax_Name
+			(
+    			type = text
+				displayname = "Tax Name"
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Tax_Rate
+			(
+				type = decimal
+				displayname = "Tax Rate"
+				maxchar = 16
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+			must have Tax_Status
+			(
+				type = picklist
+				displayname = "Tax Status "
+				maxchar = 100
+				values = {"Active","Inactive"}
+	 			row = 1
+	 			column = 1   
+				width = medium
+			)
+	
+			actions
+			{
+				on add
+				{
+					submit
+					(
+   						type = submit
+   						displayname = "Submit"
+					)
+				}
+				on edit
+				{
+					update
+					(
+   						type = submit
+   						displayname = "Update"
+					)
+					cancel
+					(
+   						type = cancel
+   						displayname = "Cancel"
+					)
+				}
+			}
+		}
+	}
+	reports
+	{
+		default list All_Supplier_Masters
+		{
+			displayName = "All Supplier Masters"
+			show all rows from Supplier_Master    
+			(
+				Supplier_Name  as "Supplier Name"
+				Address 
+	 			(
+	      			enable = Link_to_Map,Show_As_Text
+	 			)
+				Phone_Number as "Phone"
+				(
+					encryption format = show all
+					displayformat = plainnumber
+				)
+				Supplier_Code1 as "Supplier Code"
+				Contact_Person as "Contact Person"
+				Email
+				Alernate_Phone_Number as "Alernate Phone"
+				(
+					encryption format = show all
+					displayformat = plainnumber
+				)
+				GSTIN
+				PAN
+				Payment_Terms as "Payment Terms"
+				Supplier_Status as "Supplier Status"
+			)
+
+		}
+		default list All_Employee_Masters
+		{
+			displayName = "All Employee Masters"
+			show all rows from Employee_Master    
+			(
+				Employee_Name  as "Employee Name"
+				Department
+				Designation
+				Email
+				Phone_Number as "Phone"
+				(
+					displayformat = plainnumber
+				)
+				Employee_Status1 as "Employee Status"
+				Employee_Code as "Employee  Code"
+			)
+
+		}
+		default list All_Product_Masters
+		{
+			displayName = "All Product Masters"
+			show all rows from Product_Master    
+			(
+				Product_Code as "Product Code"
+				Product_Name as "Product Name"
+				Category_Name as "Category Name"
+				Unit
+				Unit_Price as "Unit Price"
+				Product_Status1 as "Product Status"
+				Tax
+			)
+
+		}
+		default list All_Purchases
+		{
+			displayName = "All Purchases"
+			show all rows from Purchase_Form    
+			(
+				Purchase_Number as "Purchase Number"
+				Purchase_Date1 as "Purchase Date"
+				Supplier
+				Requested_By as "Requested By"
+				Department
+				Expected_Delivery_Date as "Expected Delivery Date"
+				Remarks
+				Total_Quantity as "Total Quantity"
+				Total_Base_Amount as "Total Base Amount"
+				Total_Tax_Amount as "Total Tax Amount"
+				Grand_Total as "Grand Total"
+			)
+
+		}
+		default list All_Product_Category_Masters
+		{
+			displayName = "All Product Category Masters"
+			show all rows from Product_Category_Master    
+			(
+				Category_Code as "Category Code"
+				Category_Name as "Category Name"
+				Description
+				Category_Status as "Category Status"
+			)
+
+		}
+		default list All_Tax_Masters
+		{
+			displayName = "All Tax Masters"
+			show all rows from Tax_Master    
+			(
+				Tax_Code as "Tax Code"
+				Tax_Name as "Tax Name"
+				Tax_Rate as "Tax Rate"
+				Tax_Status as "Tax Status "
+			)
+
+		}
+		default list All_Purchase_Items
+		{
+			displayName = "All Purchase Items"
+			show all rows from Purchase_Items    
+			(
+				Item_No as "Item No"
+				Product
+				Category
+				Quantity
+				Unit
+				Unit_Price as "Unit Price"
+				Tax
+				Tax_Rate as "Tax Rate"
+				Base_Amount as "Base Amount"
+				Tax_Amount as "Tax Amount"
+				Total_Amount as "Total Amount"
+			)
+
+		}
+	}
+
+
+
+
+		workflow
+		{
+		form
+		{
+			Supplier_Code_Generation as "Supplier Code Generation"
+			{
+				type =  form
+				form = Supplier_Master
+
+				record event = on add
+
+				on success
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											lastRecord = Supplier_Master[ID != 0] sort by Added_Time desc range from 1 to 1;
+										nextNum = 1;
+										if(lastRecord.count() > 0 && lastRecord.Supplier_Code1.contains("-"))
+										{
+											lastNum = lastRecord.Supplier_Code1.getSuffix("-").toLong();
+											nextNum = lastNum + 1;
+										}
+										input.Supplier_Code1 = "SUP-" + nextNum;
+						)
+					}
+				}
+
+			}
+			Employee_Code_Generation as "Employee Code Generation"
+			{
+				type =  form
+				form = Employee_Master
+
+				record event = on add or edit
+
+				on user input of Employee_Code
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											lastRecord = Employee_Master[ID != 0] sort by Added_Time desc range from 1 to 1;
+										nextNum = 1;
+										if(lastRecord.count() > 0 && lastRecord.Employee_Code.contains("-"))
+										{
+											lastNum = lastRecord.Employee_Code.getSuffix("-").toLong();
+											nextNum = lastNum + 1;
+										}
+										input.Employee_Code = "EMP-" + nextNum;
+						)
+					}
+				}
+
+			}
+			Product_Auto_Fetch1 as "Product Auto Fetch"
+			{
+				type =  form
+				form = Purchase_Form
+
+				record event = on add or edit
+
+				on user input of Purchase_Items.Product
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											productRecord = Product_Master[ID == row.Product];
+										if(productRecord != null)
+										{
+											row.Category=productRecord.Category_Name;
+											row.Unit=productRecord.Unit;
+											row.Unit_Price=productRecord.Unit_Price;
+											row.Tax=productRecord.Tax;
+											if(productRecord.Tax != null)
+											{
+												row.Tax_Rate=productRecord.Tax.Tax_Rate;
+											}
+										}
+						)
+					}
+				}
+
+			}
+			Purchase_Summary as "Purchase Summary"
+			{
+				type =  form
+				form = Purchase_Form
+
+				record event = on add or edit
+
+				on user input of Purchase_Items.Product
+				{
+					actions 
+					{
+						custom deluge script
+						(
+											totalQty = 0;
+										totalBase = 0;
+										totalTax = 0;
+										for each  item in input.Purchase_Items
+										{
+											if(item.Quantity != null)
+											{
+												totalQty = totalQty + item.Quantity;
+											}
+											if(item.Base_Amount != null)
+											{
+												totalBase = totalBase + item.Base_Amount;
+											}
+											if(item.Tax_Amount != null)
+											{
+												totalTax = totalTax + item.Tax_Amount;
+											}
+										}
+										input.Total_Quantity = totalQty;
+										input.Total_Base_Amount = totalBase;
+										input.Total_Tax_Amount = totalTax;
+										input.Grand_Total = totalBase + totalTax;
+						)
+					}
+				}
+
+			}
+		}
+
+
+
+
+
+
+	}
+	share_settings
+	{
+			"Read"
+			{
+				name = "Read"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have read permission for all components\n"
+			}
+			"Write"
+			{
+				name = "Write"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have write permission for all components\n"
+			}
+			"Developer"
+			{
+				name = "Developer"
+				type = Developer
+				permissions = {Chat:false, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "Developer Profile\n"
+			}
+			"Administrator"
+			{
+				name = "Administrator"
+				type = Users_Permissions
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This profile will have all the permissions.\n"
+			}
+			"Customer"
+			{
+				name = "Customer"
+				type = Customer_Portal
+				permissions = {Chat:true, Predefined:true, ApiAccess:true, PIIAccess:true, ePHIAccess:true}
+				description = "This is the default profile having only add and view permission.\n"
+			}
+			roles
+			{
+				"CEO"
+				{
+					description = "User belonging to this role can access data of all other users."
+				}
+			}
+	}
+
+	customize
+	{
+		icon
+		{
+			text = "OM"
+			background color = "theme"
+			foreground color = "#ffffff"
+		}
+	}
+
+	web
+	{
+		forms
+		{
+			form Employee_Master
+			{
+				label placement = left
+			}
+			form Product_Category_Master
+			{
+				label placement = left
+			}
+			form Product_Master
+			{
+				label placement = left
+			}
+			form Purchase_Form
+			{
+				label placement = left
+			}
+			form Purchase_Items
+			{
+				label placement = left
+			}
+			form Supplier_Master
+			{
+				label placement = left
+			}
+			form Tax_Master
+			{
+				label placement = left
+			}
+		}
+		reports
+		{
+			report All_Supplier_Masters
+			{
+				quickview
+				(
+					layout
+					(
+						displaylayout = "classic"
+						datablock1
+						(
+							fields
+							(
+								Supplier_Name as "Supplier Name"
+								Address
+								Phone_Number as "Phone"
+								Supplier_Code1 as "Supplier Code"
+								Contact_Person as "Contact Person"
+								Email
+								PAN
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Supplier_Name as "Supplier Name"
+								Address
+								Phone_Number as "Phone"
+								Supplier_Code1 as "Supplier Code"
+								Contact_Person as "Contact Person"
+								Email
+								Alernate_Phone_Number as "Alernate Phone"
+								GSTIN
+								PAN
+								Payment_Terms as "Payment Terms"
+								Supplier_Status as "Supplier Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Employee_Masters
+			{
+				quickview
+				(
+					layout
+					(
+						displaylayout = "classic"
+						datablock1
+						(
+							fields
+							(
+								Employee_Name as "Employee Name"
+								Department
+								Designation
+								Email
+								Phone_Number as "Phone"
+								Employee_Status1 as "Employee Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Employee_Name as "Employee Name"
+								Department
+								Designation
+								Email
+								Phone_Number as "Phone"
+								Employee_Status1 as "Employee Status"
+								Employee_Code as "Employee  Code"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Product_Masters
+			{
+				quickview
+				(
+					layout
+					(
+						displaylayout = "classic"
+						datablock1
+						(
+							fields
+							(
+								Product_Code as "Product Code"
+								Product_Name as "Product Name"
+								Category_Name as "Category Name"
+								Unit
+								Unit_Price as "Unit Price"
+								Product_Status1 as "Product Status"
+								Tax
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Product_Code as "Product Code"
+								Product_Name as "Product Name"
+								Category_Name as "Category Name"
+								Unit
+								Unit_Price as "Unit Price"
+								Product_Status1 as "Product Status"
+								Tax
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Purchases
+			{
+				quickview
+				(
+					layout
+					(
+						displaylayout = "classic"
+						datablock1
+						(
+							fields
+							(
+								Purchase_Number as "Purchase Number"
+								Purchase_Date1 as "Purchase Date"
+								Supplier
+								Requested_By as "Requested By"
+								Department
+								Expected_Delivery_Date as "Expected Delivery Date"
+								Total_Quantity as "Total Quantity"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Purchase_Number as "Purchase Number"
+								Purchase_Date1 as "Purchase Date"
+								Supplier
+								Requested_By as "Requested By"
+								Department
+								Expected_Delivery_Date as "Expected Delivery Date"
+								Remarks
+								Total_Quantity as "Total Quantity"
+								Total_Base_Amount as "Total Base Amount"
+								Total_Tax_Amount as "Total Tax Amount"
+								Grand_Total as "Grand Total"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Product_Category_Masters
+			{
+				quickview
+				(
+					layout
+					(
+						displaylayout = "classic"
+						datablock1
+						(
+							fields
+							(
+								Category_Code as "Category Code"
+								Category_Name as "Category Name"
+								Description
+								Category_Status as "Category Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Category_Code as "Category Code"
+								Category_Name as "Category Name"
+								Description
+								Category_Status as "Category Status"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Tax_Masters
+			{
+				quickview
+				(
+					layout
+					(
+						displaylayout = "classic"
+						datablock1
+						(
+							fields
+							(
+								Tax_Code as "Tax Code"
+								Tax_Name as "Tax Name"
+								Tax_Rate as "Tax Rate"
+								Tax_Status as "Tax Status "
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Tax_Code as "Tax Code"
+								Tax_Name as "Tax Name"
+								Tax_Rate as "Tax Rate"
+								Tax_Status as "Tax Status "
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+			report All_Purchase_Items
+			{
+				quickview
+				(
+					layout
+					(
+						displaylayout = "classic"
+						datablock1
+						(
+							fields
+							(
+								Item_No as "Item No"
+								Product
+								Category
+								Quantity
+								Unit
+								Unit_Price as "Unit Price"
+								Tax
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						record
+						(
+							Edit 
+							Duplicate 
+							Delete 
+    					)
+						)
+    				action
+    				(
+						on click
+						(
+							View Record 
+    					)
+						on right click
+						(
+							Edit 
+							Delete 
+							Duplicate 
+							View Record 
+    					)
+     				)
+				)
+
+				detailview
+				(
+					layout
+					(
+						datablock1
+						(
+							fields
+							(
+								Item_No as "Item No"
+								Product
+								Category
+								Quantity
+								Unit
+								Unit_Price as "Unit Price"
+								Tax
+								Tax_Rate as "Tax Rate"
+								Base_Amount as "Base Amount"
+								Tax_Amount as "Tax Amount"
+								Total_Amount as "Total Amount"
+							)
+						)
+					)
+						menu
+						(
+							header
+							(
+								Edit 
+								Duplicate 
+								Delete 
+							)
+						)
+				)
+			}
+		}
+		menu
+		{
+			unused
+			{
+				form  Purchase_Items
+				{
+					icon = "shopping-cart-simple-in"
+				}
+			}
+			space Space
+			{
+				displayname = "Space"
+				icon = "objects-spaceship"
+
+				section ZC_App_Preferences
+				{
+					displayname = "App Preferences"
+					icon = "design-app"
+					systemcomponent
+					{
+						type = localization
+						displayname = "Language Selection"
+						icon = "education-language"
+					}
+					systemcomponent
+					{
+						type = connection
+						displayname = "Integrations"
+						icon = "tech-2-connection"
+					}
+				}
+				section ZC_Approvals
+				{
+					displayname = "Approvals"
+					icon = "ui-2-hourglass"
+					systemcomponent
+					{
+						type = approval
+						approval status = pending
+						displayname = "Pending Tasks"
+						icon = "ui-2-hourglass"
+					}
+					systemcomponent
+					{
+						type = approval
+						approval status = completed
+						displayname = "Completed Tasks"
+						icon = "design-todo"
+					}
+				}
+				section SharedAnalytics_Section
+				{
+					type = shared_user_report_section
+					displayname = "Reports"
+					icon = "business-chart-bar-33"
+				}
+				section Purchases
+				{
+					displayname = "Purchases"
+					icon = "shopping-tag-sale"
+					form  Purchase_Form
+					{
+						icon = "design-2-form"
+					}
+					report All_Purchases
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			space Masters
+			{
+				displayname = "Masters"
+				icon = "objects-spaceship"
+
+				section Supplier_Masters
+				{
+					displayname = "Supplier Masters"
+					icon = "travel-worldmap"
+					form  Supplier_Master
+					{
+						icon = "sport-crown"
+					}
+					report All_Supplier_Masters
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Employee_Masters
+				{
+					displayname = "Employee Masters"
+					icon = "business-business-contact-89"
+					form  Employee_Master
+					{
+						icon = "sport-crown"
+					}
+					report All_Employee_Masters
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Product_Masters
+				{
+					displayname = "Product Masters"
+					icon = "education-book-open"
+					form  Product_Master
+					{
+						icon = "sport-crown"
+					}
+					report All_Product_Masters
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Tax_Masters
+				{
+					displayname = "Tax Masters"
+					icon = "business-money-coins"
+					form  Tax_Master
+					{
+						icon = "sport-crown"
+					}
+					report All_Tax_Masters
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Purchase_Items
+				{
+					displayname = "Purchase Items"
+					icon = "shopping-cart-simple-in"
+					report All_Purchase_Items
+					{
+						icon = "tech-desktop"
+					}
+				}
+				section Product_Category_Masters
+				{
+					displayname = "Product Category Masters"
+					icon = "sport-trophy"
+					form  Product_Category_Master
+					{
+						icon = "design-web-design"
+					}
+					report All_Product_Category_Masters
+					{
+						icon = "tech-desktop"
+					}
+				}
+			}
+			preference
+			{
+				icon
+				{
+					style = outline
+				}
+			}
+		}
+		customize
+		{
+			font = "lato"
+			color options
+			{
+				color = "11"
+			}
+			logo
+			{
+				preference = "app_icon"
+				placement = "left"
+			}
+		}
+	}
+	phone
+	{
+		forms
+		{
+			form Employee_Master
+			{
+				label placement = auto
+			}
+			form Product_Category_Master
+			{
+				label placement = auto
+			}
+			form Product_Master
+			{
+				label placement = auto
+			}
+			form Purchase_Form
+			{
+				label placement = auto
+			}
+			form Purchase_Items
+			{
+				label placement = auto
+			}
+			form Supplier_Master
+			{
+				label placement = auto
+			}
+			form Tax_Master
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = twocolumn
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = chryslerpurple
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	tablet
+	{
+		forms
+		{
+			form Employee_Master
+			{
+				label placement = auto
+			}
+			form Product_Category_Master
+			{
+				label placement = auto
+			}
+			form Product_Master
+			{
+				label placement = auto
+			}
+			form Purchase_Form
+			{
+				label placement = auto
+			}
+			form Purchase_Items
+			{
+				label placement = auto
+			}
+			form Supplier_Master
+			{
+				label placement = auto
+			}
+			form Tax_Master
+			{
+				label placement = auto
+			}
+		}
+		customize
+		{
+			layout = slidingpane
+			font = "default"
+			style = "3"
+			color options
+			{
+				color = green
+			}
+			logo
+			{
+				preference = "none"
+			}
+		}
+	}
+	translation
+{
+{"Language_Settings":{"LANGAGUE_WITH_LOGIN":"browser"}}
+}
+}
